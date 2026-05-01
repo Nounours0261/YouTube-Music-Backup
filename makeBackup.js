@@ -11,7 +11,7 @@ function download(filename, text) {
     document.body.removeChild(element);
 }
 
-function getTitle () {
+function getTitle() {
     const playlistTitle = document.querySelector("yt-formatted-string.title.style-scope.ytmusic-responsive-header-renderer").innerText;
     const animatch = playlistTitle.match(/^Anime - (?<year>\d*)$/);
     if (animatch !== null) {
@@ -24,11 +24,12 @@ function getTitle () {
     return `ytm-${playlistTitle.replaceAll(" ", "_")}.json`;
 }
 
-download(getTitle(), JSON.stringify(Array.from(document.querySelector("#secondary").querySelectorAll("ytmusic-responsive-list-item-renderer.style-scope.ytmusic-playlist-shelf-renderer")).map((song) => {
+download(getTitle(), JSON.stringify(Array.from(document.querySelector("#secondary").querySelectorAll("ytmusic-responsive-list-item-renderer.style-scope.ytmusic-playlist-shelf-renderer")).map((song, index) => {
     const strings = Array.from(song.querySelector(".flex-columns").querySelectorAll("yt-formatted-string")).map((e) => e.textContent);
     return {
         title: strings[0],
         artist: strings[1],
-        album: strings[2]
+        album: strings[2],
+        index,
     };
-})));
+}), null, 2));
