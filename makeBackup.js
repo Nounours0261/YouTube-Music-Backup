@@ -43,11 +43,9 @@ async function makeBackup() {
     download(`${title}.json`, encodeText(JSON.stringify(values, null, 2)));
 
     const thumbnail = document.querySelector("ytmusic-thumbnail-renderer.thumbnail.style-scope.ytmusic-responsive-header-renderer img");
-    const url = new URL(thumbnail.src);
-    const urlSplit = url.pathname.split(".");
     const response = await fetch(thumbnail.src);
     const blob = await response.blob();
-    download(`${title}.${urlSplit[urlSplit.length - 1]}`, window.URL.createObjectURL(blob));
+    download(`${title}.jpg`, window.URL.createObjectURL(blob));
 }
 
 makeBackup().then(() => console.log("backup downloaded !"));
